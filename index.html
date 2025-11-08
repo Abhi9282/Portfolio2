@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhijeet Singh | Cyber Security Analyst</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Font: Inter (via Tailwind config below) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Simplified single-theme colors */
+            --primary: #06b6d4; /* Cyan/Teal */
+            --primary-dark: #0891b2;
+            --secondary: #8b5cf6; /* Violet */
+            --bg-dark: #0f172a; /* Slate-900 */
+            --bg-darker: #020617; /* Very Dark Blue */
+            --text-light: #f1f5f9; /* Slate-100 */
+            --text-gray: #94a3b8; /* Slate-400 */
+            --accent: #14b8a6; /* Teal */
+            --success: #22c55e;
+            --error: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        /* Custom Styles for Glow and Border */
+        .card-glow {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: var(--bg-darker);
+        }
+
+        .card-glow::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+
+        .card-glow:hover::before {
+            opacity: 1;
+        }
+        
+        /* Custom styles for cursor effect */
+        .cursor-dot, .cursor-follower {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 50%;
+            mix-blend-mode: screen; /* For a cool visual effect */
+            transition: transform 0.15s ease-out;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+        }
+
+        .cursor-follower {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--accent);
+        }
+
+        /* Sparkle effect for buttons */
+        .sparkle-btn {
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+        .sparkle-btn .sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: var(--text-light);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: sparkle-fade 0.5s ease-out forwards;
+        }
+
+        @keyframes sparkle-fade {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+        }
+    </style>
+    <!-- Tailwind Customization for Inter font and colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--primary)',
+                        'primary-dark': 'var(--primary-dark)',
+                        secondary: 'var(--secondary)',
+                        'bg-dark': 'var(--bg-dark)',
+                        'bg-darker': 'var(--bg-darker)',
+                        'text-light': 'var(--text-light)',
+                        'text-gray': 'var(--text-gray)',
+                        accent: 'var(--accent)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-bg-dark text-text-light">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-follower"></div>
+    
+    <!-- Navigation (Sticky/Fixed Header) -->
+    <header class="sticky top-0 z-50 bg-bg-dark/95 backdrop-blur-sm shadow-lg border-b border-bg-darker">
+        <nav class="container flex justify-between items-center py-4">
+            <div class="text-2xl font-bold text-primary">Abhijeet Singh</div>
+            <div class="hidden md:flex space-x-8 text-text-gray font-medium">
+                <a href="#about" class="hover:text-primary transition duration-300">About</a>
+                <a href="#skills" class="hover:text-primary transition duration-300">Skills</a>
+                <a href="#projects" class="hover:text-primary transition duration-300">Projects</a>
+                <a href="#experience" class="hover:text-primary transition duration-300">Experience</a>
+                <a href="#contact" class="hover:text-primary transition duration-300">Contact</a>
+            </div>
+            <a href="#" class="btn sparkle-btn px-6 py-2 bg-secondary text-white rounded-full hover:bg-opacity-90 transition duration-300 shadow-lg hidden md:block">
+                View Resume
+            </a>
+            <!-- Mobile Menu Icon (Hamburger) -->
+            <button class="md:hidden text-2xl text-primary" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden absolute w-full bg-bg-dark shadow-xl py-4 transition-all duration-300">
+            <div class="flex flex-col space-y-4 px-4">
+                <a href="#about" class="hover:text-primary transition duration-300 py-1 border-b border-bg-darker">About</a>
+                <a href="#skills" class="hover:text-primary transition duration-300 py-1 border-b border-bg-darker">Skills</a>
+                <a href="#projects" class="hover:text-primary transition duration-300 py-1 border-b border-bg-darker">Projects</a>
+                <a href="#experience" class="hover:text-primary transition duration-300 py-1 border-b border-bg-darker">Experience</a>
+                <a href="#contact" class="hover:text-primary transition duration-300 py-1">Contact</a>
+                <a href="#" class="btn sparkle-btn mt-4 px-6 py-2 bg-secondary text-white rounded-full text-center">
+                    View Resume
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-24 md:py-32 text-center relative overflow-hidden">
+        <!-- Background elements for visual flair -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="w-96 h-96 bg-primary rounded-full blur-3xl absolute top-10 left-10 animate-pulse-slow"></div>
+            <div class="w-80 h-80 bg-secondary rounded-full blur-3xl absolute bottom-10 right-10 animate-pulse-slow-reverse"></div>
+        </div>
+
+        <div class="container relative z-10">
+            <h1 class="text-4xl sm:text-6xl font-extrabold mb-4 leading-tight">
+                Hello, I'm <span class="text-primary-dark">Abhijeet Singh</span>
+            </h1>
+            <p class="text-xl sm:text-2xl text-accent mb-6 font-light">
+                Cyber Security Analyst | Dedicated to defending digital frontiers.
+            </p>
+            <p class="text-text-gray max-w-3xl mx-auto mb-10">
+                A passionate and proactive security professional specializing in vulnerability assessment, threat detection, and robust defensive strategy implementation. I focus on securing systems, networks, and applications through continuous monitoring and penetration testing.
+            </p>
+            <div class="flex justify-center space-x-6">
+                <a href="#projects" class="btn sparkle-btn px-8 py-3 bg-primary text-bg-dark font-semibold rounded-full hover:bg-primary-dark transition duration-300 shadow-xl">
+                    Explore My Work
+                </a>
+                <a href="#contact" class="btn sparkle-btn px-8 py-3 bg-bg-darker border-2 border-primary text-primary font-semibold rounded-full hover:bg-primary/10 transition duration-300 shadow-xl">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-24 bg-bg-darker">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-lg text-text-gray space-y-4">
+                    <p>My journey in cybersecurity began with a deep curiosity about how systems fail and how they can be made unbreakable. I've focused my expertise on the defensive side of security, mastering tools and techniques for **risk management, incident response, and security architecture review**.</p>
+                    <p>I thrive in environments that demand continuous learning. My experience spans from implementing **SIEM solutions** for real-time threat analysis to conducting **comprehensive network penetration tests** to identify and mitigate critical weaknesses before they can be exploited.</p>
+                </div>
+                <!-- Profile Image -->
+                <div class="flex justify-center">
+                    <!-- Placeholder Image (Recommended size for a circular profile pic: 300x300, styled with dark background and white text to match theme) -->
+                    <img 
+                        src="Aditya.jpg"
+                        alt="abhijeet singh profile picture" 
+                        class="w-64 h-64 rounded-full object-cover border-4 border-primary shadow-xl transition transform hover:scale-105 duration-500"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 md:py-24">
+        <div class="container">
+            <h2 class="section-title">Skills & Expertise</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Skill Card 1 -->
+                <!-- <article class="skill-card card-glow p-6 rounded-xl text-center shadow-lg transition duration-500 hover:shadow-primary/30">
+                    <i class="fas fa-search-dollar text-3xl text-accent mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Vulnerability Assessment</h3>
+                    <p class="text-sm text-text-gray">Tools: Nessus, OpenVAS, Burp Suite.</p>
+                </article> -->
+                <!-- Skill Card 2 -->
+                <article class="skill-card card-glow p-6 rounded-xl text-center shadow-lg transition duration-500 hover:shadow-primary/30">
+                    <i class="fas fa-network-wired text-3xl text-accent mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Network Security</h3>
+                    <p class="text-sm text-text-gray">Firewalls, IDS/IPS, TCP/IP, Cryptography.</p>
+                </article>
+                <!-- Skill Card 3 -->
+                <article class="skill-card card-glow p-6 rounded-xl text-center shadow-lg transition duration-500 hover:shadow-primary/30">
+                    <i class="fas fa-code text-3xl text-accent mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Security Automation</h3>
+                    <p class="text-sm text-text-gray">Python, Shell Scripting, SOAR.</p>
+                </article>
+                <!-- Skill Card 4 -->
+                <article class="skill-card card-glow p-6 rounded-xl text-center shadow-lg transition duration-500 hover:shadow-primary/30">
+                    <i class="fas fa-bug text-3xl text-accent mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Incident Response</h3>
+                    <p class="text-sm text-text-gray">Triage, Containment, Root Cause Analysis.</p>
+                </article>
+                <!-- Skill Card 5 -->
+                <article class="skill-card card-glow p-6 rounded-xl text-center shadow-lg transition duration-500 hover:shadow-primary/30">
+                    <i class="fas fa-fingerprint text-3xl text-accent mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Authentication</h3>
+                    <p class="text-sm text-text-gray">MFA, OAuth, SAML, IAM Principles.</p>
+                </article>
+                <!-- Skill Card 6 -->
+                <article class="skill-card card-glow p-6 rounded-xl text-center shadow-lg transition duration-500 hover:shadow-primary/30">
+                    <i class="fas fa-server text-3xl text-accent mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Cloud Security</h3>
+                    <p class="text-sm text-text-gray">AWS/Azure Security Posture, Compliance.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section (Updated for Cyber Security) -->
+    <section id="projects" class="py-20 md:py-24 bg-bg-darker">
+        <div class="container">
+            <h2 class="section-title">Cyber Security Projects</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                
+                <!-- Project Card 1: Network Traffic Analyzer -->
+                <article class="project-card card-glow p-8 rounded-xl shadow-xl hover:scale-[1.02] transition duration-500">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <i class="fas fa-traffic-light text-4xl text-secondary"></i>
+                        <h3 class="text-2xl font-bold">Network Traffic Analyzer (SIEM Integration)</h3>
+                    </div>
+                    <p class="text-text-gray mb-4">Developed a Python-based tool using Scapy to capture and analyze network packets for suspicious activity (e.g., port scans, excessive failed logins). Integrated output with a mock SIEM dashboard for real-time visualization.</p>
+                    <div class="flex flex-wrap gap-2 text-sm">
+                        <span class="bg-primary/20 text-primary px-3 py-1 rounded-full">Python</span>
+                        <span class="bg-primary/20 text-primary px-3 py-1 rounded-full">Scapy</span>
+                        <span class="bg-primary/20 text-primary px-3 py-1 rounded-full">SIEM</span>
+                    </div>
+                    <a href="#" class="mt-4 inline-block text-accent hover:text-primary transition duration-300 font-medium">
+                        View Report <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                    </a>
+                </article>
+
+                <!-- Project Card 2: Web App Security Hardening -->
+                <article class="project-card card-glow p-8 rounded-xl shadow-xl hover:scale-[1.02] transition duration-500">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <i class="fas fa-lock text-4xl text-secondary"></i>
+                        <h3 class="text-2xl font-bold">Web Application Security Hardening</h3>
+                    </div>
+                    <p class="text-text-gray mb-4">Conducted a full vulnerability assessment (OWASP Top 10) on a sample web application. Patched critical flaws including XSS and SQL Injection, and implemented secure headers (CSP, HSTS) to enhance defense in depth.</p>
+                    <div class="flex flex-wrap gap-2 text-sm">
+                        <span class="bg-primary/20 text-primary px-3 py-1 rounded-full">OWASP</span>
+                        <span class="bg-primary/20 text-primary px-3 py-1 rounded-full">WAF Config</span>
+                        <span class="bg-primary/20 text-primary px-3 py-1 rounded-full">Security Headers</span>
+                    </div>
+                    <a href="#" class="mt-4 inline-block text-accent hover:text-primary transition duration-300 font-medium">
+                        View Report <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                    </a>
+                </article>
+                
+             
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience/Education Section -->
+    <section id="experience" class="py-20 md:py-24">
+        <div class="container">
+            <h2 class="section-title">Experience & Education</h2>
+            <div class="space-y-12">
+                <!-- Education Entry 1 -->
+                <article class="card-glow p-8 rounded-xl shadow-lg border-l-4 border-primary">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">Master of Computer Applications (Persuing)</h3>
+                            <p class="text-lg text-text-light">Lovely Professional University, Punjab</p>
+                        </div>
+                        <span class="text-text-gray font-mono">2025 - Present</span>
+                    </div>
+                    <p class="mt-3 text-text-gray">Focused on Defensive Security, Risk Management, and Digital Forensics. Capstone project involved building a threat hunting playbook.</p>
+                </article>
+
+                <article class="card-glow p-8 rounded-xl shadow-lg border-l-4 border-primary">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">Bachelor of Computer Applications</h3>
+                            <p class="text-lg text-text-light">Dr. Bhimrao Ambedkar University, Agra</p>
+                        </div>
+                        <span class="text-text-gray font-mono">2022 - 2025</span>
+                    </div>
+                    <p class="mt-3 text-text-gray">Focused on Defensive Security, Risk Management, and Digital Forensics. Capstone project involved building a threat hunting playbook.</p>
+                </article>
+
+                <!-- Experience Entry 1 -->
+                <!-- <article class="card-glow p-8 rounded-xl shadow-lg border-l-4 border-secondary">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold text-secondary">Security Intern</h3>
+                            <p class="text-lg text-text-light">Tech Solutions Corp</p>
+                        </div>
+                        <span class="text-text-gray font-mono">Jan 2024 - Present</span>
+                    </div>
+                    <ul class="list-disc list-inside mt-3 text-text-gray space-y-2">
+                        <li>Assisted senior analysts with daily security monitoring and alert triage.</li>
+                        <li>Wrote documentation for incident response procedures and security best practices.</li>
+                        <li>Contributed to the development of custom scripts for automated log analysis.</li>
+                    </ul>
+                </article> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-24 bg-bg-darker">
+        <div class="container text-center">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="text-xl text-text-gray max-w-2xl mx-auto mb-6">
+                I'm currently seeking new opportunities and challenges in the cybersecurity field. Feel free to connect via email or my professional networks.
+            </p>
+            <div class="flex flex-col items-center space-y-6">
+                <!-- Contact Email (Updated) -->
+                <a href="mailto:abhisikarwar99@gmail.com" class="text-2xl font-semibold text-primary hover:text-primary-dark transition duration-300">
+                    <i class="fas fa-envelope mr-3"></i> abhisikarwar99@gmail.com
+                </a>
+                
+                <!-- Social Media Links (All changed to #) -->
+                    <!-- Social Media Links -->
+<div class="flex space-x-8 text-3xl mb-8">
+    <a href="https://www.linkedin.com/in/abhijeet-singh-522b87278" 
+       class="text-text-gray hover:text-primary transition duration-300" 
+       aria-label="LinkedIn" target="_blank">
+       <i class="fab fa-linkedin"></i>
+    </a>
+    <a href="#" class="text-text-gray hover:text-primary transition duration-300" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    <a href="#" class="text-text-gray hover:text-primary transition duration-300" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+</div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-bg-dark/50 text-center text-text-gray text-sm">
+        <p>&copy; 2025 abhijeet singh. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Interactive Effects -->
+    <script>
+        // Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorFollower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            // Update dot position instantly
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+
+            // Update follower position with a slight delay/smoothness
+            cursorFollower.style.left = e.clientX + 'px';
+            cursorFollower.style.top = e.clientY + 'px';
+        });
+
+        // Add hover effect to cursor on interactive elements
+        const interactiveElements = document.querySelectorAll('a, button, .project-card, .skill-card, .btn');
+        interactiveElements.forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                cursorDot.style.transform = 'scale(2) translate(-50%, -50%)';
+                cursorFollower.style.transform = 'scale(1.5) translate(-50%, -50%)';
+            });
+
+            element.addEventListener('mouseleave', () => {
+                cursorDot.style.transform = 'scale(1) translate(-50%, -50%)';
+                cursorFollower.style.transform = 'scale(1) translate(-50%, -50%)';
+            });
+        });
+
+        // Add sparkle effect on button hover
+        document.querySelectorAll('.sparkle-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // Create and position the sparkle
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                this.appendChild(sparkle);
+
+                // Clean up the sparkle after animation
+                sparkle.addEventListener('animationend', () => {
+                    sparkle.remove();
+                });
+            });
+        });
+
+        // Smooth Scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId !== '#') {
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+                // Hide mobile menu after clicking a link
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+    </script>
+</body>
+</html
